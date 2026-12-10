@@ -43,9 +43,11 @@
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   h2 { font-family: var(--serif); font-size: 21px; margin: 0 0 6px; font-weight: 600; }
   .lead { color: var(--ink-soft); font-size: 14px; margin: 0 0 22px; }
-  .cat-title { font-family: var(--serif); font-size: 15px; color: var(--accent); margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .cat-title { font-family: var(--serif); font-size: 17px; margin: 26px 0 10px; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line); border-left: 5px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; line-height: 1.5; }
+  .cat-title.book { background: var(--seal-soft); border-color: var(--seal); color: var(--seal); }
+  .cat-title.lecture { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
   .cat-title:first-child { margin-top: 0; }
-  .cat-desc { font-size: 12px; color: var(--ink-soft); font-weight: 400; margin-left: 8px; }
+  .cat-desc { font-size: 12px; color: var(--ink-soft); font-weight: 400; margin-left: 10px; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; box-shadow: var(--shadow); margin-bottom: 10px; cursor: pointer; transition: border-color .2s, transform .15s; }
   .card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .card h3 { margin: 0 0 4px; font-size: 16px; }
@@ -236,7 +238,7 @@ function renderConditions() {
     if (!items.length) return;
     shown += items.length;
     var title = document.createElement('div');
-    title.className = 'cat-title';
+    title.className = 'cat-title ' + (cat.origin === 'book' ? 'book' : 'lecture');
     title.innerHTML = esc(cat.name) + '<span class="cat-desc">' + esc(cat.desc) + '</span>';
     box.appendChild(title);
     var cn = document.createElement('div');
