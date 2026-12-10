@@ -33,6 +33,11 @@
   h1 { font-family: var(--serif); font-size: 30px; margin: 0 0 8px; font-weight: 600; letter-spacing: 2px; }
   .subtitle { color: var(--ink-soft); font-size: 14px; margin: 0; }
   .rule { width: 60px; height: 1px; background: var(--line); margin: 20px auto 0; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0 4px; }
+  .navbtn { display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; padding: 11px 20px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--surface); transition: opacity .2s, transform .15s; }
+  .navbtn:hover { opacity: .9; transform: translateY(-1px); }
+  .navbtn.ghost { background: var(--surface); color: var(--accent); }
+  .navbtn.ghost:hover { border-color: var(--accent); }
   .disclaimer { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 13px; color: var(--ink-soft); margin-bottom: 28px; }
   .disclaimer b { color: var(--ink); }
   .steps { display: flex; gap: 6px; margin: 0 0 28px; }
@@ -105,6 +110,7 @@
   .searchbox:focus { outline: none; border-color: var(--accent); }
   .foot { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
 </style>
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="wrap">
@@ -114,6 +120,11 @@
     <p class="subtitle">依症状检索傅山先生方剂 · 辅助自查与就医参考</p>
     <div class="rule"></div>
   </header>
+  <div class="nav">
+    <a href="index.html" class="active">傅山自查工具</a>
+    <a href="jingluo.html">60种疾病经络处方</a>
+    <a href="jingluo12.html">十二经络疏通</a>
+  </div>
 
   <div class="disclaimer">
     <b>使用前请读：</b>本工具依据《傅山医学全集》原书与贾鑫亮老师讲解整理，仅供辅助自查与就医参考，<b>不能替代医生诊断，也不构成处方</b>。急症、剧痛、出血、高热、孕产及儿童请直接就医。标注"文稿"者剂量按老师讲解口径，标注"原书"者为古制剂量换算，两套体系请勿混用。
@@ -237,24 +248,37 @@ function renderConditions() {
     });
     if (!items.length) return;
     shown += items.length;
-    var title = document.createElement('div');
-    title.className = 'cat-title ' + (cat.origin === 'book' ? 'book' : 'lecture');
-    title.innerHTML = esc(cat.name) + '<span class="cat-desc">' + esc(cat.desc) + '</span>';
-    box.appendChild(title);
-    var cn = document.createElement('div');
+
     var isBookCat = cat.origin === 'book';
-    cn.className = 'origin-notice compact ' + (isBookCat ? 'book' : 'lecture');
-    cn.innerHTML = noticeHTML(isBookCat, true);
-    box.appendChild(cn);
+    var mod = document.createElement('section');
+    mod.className = 'cat-module ' + (isBookCat ? 'book' : 'lecture');
+
+    var head = document.createElement('div');
+    head.className = 'mod-head';
+    head.innerHTML = '<h3>' + esc(cat.name) + '</h3><span class="mod-desc">' + esc(cat.desc) + '</span>';
+    mod.appendChild(head);
+
+    var notice = document.createElement('div');
+    notice.className = 'mod-notice';
+    notice.innerHTML = noticeHTML(isBookCat, true);
+    mod.appendChild(notice);
+
+    var list = document.createElement('div');
+    list.className = 'mod-list';
     items.forEach(function(c) {
       var origin = c.origin === 'book' ? 'book' : 'lecture';
       var originText = origin === 'book' ? '原书' : '文稿';
-      var card = document.createElement('div');
-      card.className = 'card';
-      card.setAttribute('onclick', 'pickCondition("'+c.id+'")');
-      card.innerHTML = '<h3>'+esc(c.name)+'<span class="origin-tag '+origin+'">'+originText+'</span></h3><p>'+esc(c.oneLine)+'</p>';
-      box.appendChild(card);
+      var row = document.createElement('div');
+      row.className = 'mod-item';
+      row.setAttribute('onclick', 'pickCondition("'+c.id+'")');
+      row.innerHTML = '<span class="mi-body"><span class="mi-title">' + esc(c.name) +
+        '<span class="origin-tag ' + origin + '">' + originText + '</span></span>' +
+        '<span class="mi-desc">' + esc(c.oneLine) + '</span></span>' +
+        '<span class="mi-arrow">→</span>';
+      list.appendChild(row);
     });
+    mod.appendChild(list);
+    box.appendChild(mod);
   });
   if (q && shown === 0) box.innerHTML = '<div class="note">没有找到相关病种，试试别的关键词，或清空搜索。</div>';
 }
