@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>傅山医学自查工具</title>
+<style>
+  :root {
+    --bg: #f5f1e8; --surface: #fffdf7; --surface-2: #efe9da;
+    --ink: #26221b; --ink-soft: #6b6353; --line: #d9cfbb;
+    --accent: #6b4f2a; --accent-soft: #e8dcc4;
+    --seal: #a3281c; --seal-soft: #fbe9e5;
+    --ok: #2f6b45; --ok-soft: #e4f0e7;
+    --shadow: 0 1px 3px rgba(60,45,20,.08), 0 8px 24px rgba(60,45,20,.06);
+    --serif: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+    --sans: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1915; --surface: #26221b; --surface-2: #302b22;
+      --ink: #f0e9da; --ink-soft: #b3a992; --line: #454035;
+      --accent: #d8b878; --accent-soft: #3a3020;
+      --seal: #ef8a7d; --seal-soft: #3d201d;
+      --ok: #8fd0a3; --ok-soft: #1e3627;
+      --shadow: 0 1px 3px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 80px; }
+  header { padding: 44px 0 26px; text-align: center; }
+  .seal { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border: 2px solid var(--seal); color: var(--seal); border-radius: 6px; font-family: var(--serif); font-size: 26px; line-height: 1; transform: rotate(-4deg); margin-bottom: 16px; }
+  h1 { font-family: var(--serif); font-size: 30px; margin: 0 0 8px; font-weight: 600; letter-spacing: 2px; }
+  .subtitle { color: var(--ink-soft); font-size: 14px; margin: 0; }
+  .rule { width: 60px; height: 1px; background: var(--line); margin: 20px auto 0; }
+  .disclaimer { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 13px; color: var(--ink-soft); margin-bottom: 28px; }
+  .disclaimer b { color: var(--ink); }
+  .steps { display: flex; gap: 6px; margin: 0 0 28px; }
+  .step-dot { flex: 1; height: 4px; border-radius: 2px; background: var(--line); transition: background .25s; }
+  .step-dot.on { background: var(--accent); }
+  .panel { display: none; animation: fade .3s ease; }
+  .panel.show { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  h2 { font-family: var(--serif); font-size: 21px; margin: 0 0 6px; font-weight: 600; }
+  .lead { color: var(--ink-soft); font-size: 14px; margin: 0 0 22px; }
+  .cat-title { font-family: var(--serif); font-size: 15px; color: var(--accent); margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .cat-title:first-child { margin-top: 0; }
+  .cat-desc { font-size: 12px; color: var(--ink-soft); font-weight: 400; margin-left: 8px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; box-shadow: var(--shadow); margin-bottom: 10px; cursor: pointer; transition: border-color .2s, transform .15s; }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 4px; font-size: 16px; }
+  .card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; background: var(--accent-soft); color: var(--accent); margin-left: 8px; vertical-align: middle; }
+  .origin-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+  .origin-tag.book { background: var(--seal-soft); color: var(--seal); }
+  .origin-tag.lecture { background: var(--ok-soft); color: var(--ok); }
+  .origin-notice { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.5; padding: 14px 18px; border-radius: 12px; margin: 0 0 20px; border: 1px solid var(--line); border-left-width: 5px; box-shadow: var(--shadow); }
+  .origin-notice.book { background: var(--seal-soft); border-color: var(--seal); color: var(--seal); }
+  .origin-notice.lecture { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .origin-notice .obadge { flex: none; font-size: 12px; font-weight: 700; letter-spacing: 1px; padding: 5px 12px; border-radius: 7px; color: var(--surface); }
+  .origin-notice.book .obadge { background: var(--seal); }
+  .origin-notice.lecture .obadge { background: var(--ok); }
+  .origin-notice.compact { font-size: 13px; padding: 10px 14px; margin: 0 0 12px; border-left-width: 4px; }
+  .origin-notice.compact .obadge { font-size: 11px; padding: 3px 9px; }
+  .symptom { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: border-color .2s, background .2s; }
+  .symptom:hover { border-color: var(--accent); }
+  .symptom.checked { border-color: var(--ok); background: var(--ok-soft); }
+  .symptom input { margin-top: 5px; accent-color: var(--ok); width: 18px; height: 18px; flex: none; }
+  .symptom label { font-size: 15px; cursor: pointer; flex: 1; }
+  .req { font-size: 11px; color: var(--accent); margin-left: 6px; }
+  .btn-row { display: flex; gap: 12px; margin-top: 26px; }
+  button { font-family: var(--sans); font-size: 15px; padding: 12px 24px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--surface); cursor: pointer; transition: opacity .2s; flex: 1; }
+  button:hover { opacity: .88; }
+  button.ghost { background: transparent; color: var(--ink-soft); border-color: var(--line); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .note { font-size: 13px; color: var(--ink-soft); background: var(--surface-2); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .result-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: var(--ok-soft); color: var(--ok); }
+  .badge.weak { background: var(--seal-soft); color: var(--seal); }
+  .section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .section h4 { font-family: var(--serif); font-size: 16px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .section p { margin: 0 0 8px; font-size: 14px; }
+  .section ul, .section ol { margin: 0; padding-left: 20px; font-size: 14px; }
+  .section li { margin-bottom: 7px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--ink-soft); font-weight: 500; font-size: 13px; }
+  td.herb { font-weight: 500; }
+  .formula-head { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; flex-wrap: wrap; }
+  .formula-head h3 { font-family: var(--serif); font-size: 17px; margin: 0; }
+  .formula-label { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--seal-soft); color: var(--seal); }
+  .formula-block { border-top: 2px solid var(--accent-soft); padding-top: 20px; margin-top: 20px; }
+  .formula-block:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+  .alert { background: var(--seal-soft); border: 1px solid var(--seal); border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+  .alert h2 { color: var(--seal); }
+  .alert strong { color: var(--seal); }
+  .red-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; font-size: 14px; }
+  .src-tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; flex: none; margin-top: 2px; white-space: nowrap; }
+  .src-tag.doc { background: var(--accent-soft); color: var(--accent); }
+  .src-tag.tool { background: var(--surface-2); color: var(--ink-soft); }
+  .src-detail { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+  .searchbox { width: 100%; padding: 13px 16px; font-size: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); margin-bottom: 18px; font-family: var(--sans); }
+  .searchbox:focus { outline: none; border-color: var(--accent); }
+  .foot { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal">傅</div>
+    <h1>傅山医学自查工具</h1>
+    <p class="subtitle">依症状检索傅山先生方剂 · 辅助自查与就医参考</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="disclaimer">
+    <b>使用前请读：</b>本工具依据《傅山医学全集》原书与贾鑫亮老师讲解整理，仅供辅助自查与就医参考，<b>不能替代医生诊断，也不构成处方</b>。急症、剧痛、出血、高热、孕产及儿童请直接就医。标注"文稿"者剂量按老师讲解口径，标注"原书"者为古制剂量换算，两套体系请勿混用。
+  </div>
+
+  <div class="steps">
+    <div class="step-dot on"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+  </div>
+
+  <div class="panel show" id="step1">
+    <h2>你现在主要哪里不舒服？</h2>
+    <p class="lead">先选一个最接近的方向，再逐条核对症状。不必全部符合，勾到几项就能继续。</p>
+    <input class="searchbox" id="search" type="text" placeholder="搜索病种或症状，如：失眠、痰、腰痛…" oninput="renderConditions()">
+    <div id="conditionList"></div>
+  </div>
+
+  <div class="panel" id="step2">
+    <h2 id="condName"></h2>
+    <div class="origin-notice" id="noticeSym"></div>
+    <p class="lead">只勾选你确实有的表现，几项即可，不需要全中。</p>
+    <div class="note" id="keyPoints"></div>
+    <div id="symptomList"></div>
+    <div id="symHint" class="note" style="display:none"></div>
+    <div class="btn-row">
+      <button class="ghost" onclick="show('step1')">返回</button>
+      <button id="btnToRed" disabled onclick="toRedFlag()">下一步：安全提示</button>
+    </div>
+  </div>
+
+  <div class="panel" id="step3">
+    <h2>用药前先看这里</h2>
+    <p class="lead">出现下列任一情况，本工具不适用，请直接就医，不要自行按方抓药。</p>
+    <div class="note">下面分两类标注：<b>文中明示</b>是原文/老师文稿里有依据的提醒；<b>工具附加</b>是为安全起见补充的通用底线，并非原文。</div>
+    <div id="redFlagList"></div>
+    <div class="alert">
+      <h2>有以上情况，请立即就医</h2>
+      <p>这些情况需要医生当场判断，本工具不能替代专业处置，请尽快到急诊或诊所。</p>
+    </div>
+    <div class="btn-row">
+      <button class="ghost" onclick="show('step2')">返回</button>
+      <button onclick="showResult()">以上都没有，继续查看方剂</button>
+    </div>
+  </div>
+
+  <div class="panel" id="step4">
+    <div class="result-head">
+      <h2 id="resultName"></h2><span class="badge" id="matchBadge">匹配成功</span>
+    </div>
+    <p class="lead" id="resultOneLine"></p>
+    <div class="origin-notice" id="noticeResult"></div>
+    <div class="note" id="src"></div>
+    <div class="note" id="pedNote"></div>
+    <div id="formulaArea"></div>
+    <div class="section"><h4>本条专属提示</h4><p id="specRed"></p></div>
+    <div class="alert"><strong>再提醒：</strong>本结果是"症状—方剂"参考，不是处方。服药后无好转、症状加重或出现新不适，请停止并就医。原书剂量偏大，务必经中医师面诊后再用。</div>
+    <div class="btn-row"><button class="ghost" onclick="show('step1')">重新自查</button></div>
+  </div>
+
+  <div class="foot">数据版本 <span id="ver"></span> · 文稿剂量按老师讲解口径，原书剂量按古制换算<br>仅供学习研究与辅助自查，不构成医疗建议</div>
+</div>
+
+<script src="data.js"></script>
+<script src="data_book.js"></script>
+<script src="data_book2.js"></script>
+<script src="data_book_gyn1.js"></script>
+<script>
+var L = window.FUSHAN_DATA || {};
+var B = window.FUSHAN_BOOK_DATA || {};
+var G1 = window.FUSHAN_BOOK_GYN1 || {};
+// 合并所有数据源
+var D = {
+  meta: L.meta || {},
+  redFlags: L.redFlags || [],
+  categories: (L.categories || []).concat(B.categories || [], G1.categories || []),
+  conditions: (L.conditions || []).concat(B.conditions || [], G1.conditions || [])
+};
+document.getElementById('ver').textContent = (L.meta && L.meta.version || '') + ' + ' + (B.meta && B.meta.version || '') + ' + ' + (G1.meta && G1.meta.version || '');
+
+// 来源提示：两类内容严格区分，避免混淆课堂讲解与原书补充
+var NOTICE_BOOK = '原书整理，适合自我学习。';
+var NOTICE_LECTURE = '课堂文稿整理，药方经过大部分群友验证真实有效。';
+function noticeHTML(isBook, compact) {
+  var tag = isBook ? '原书整理' : '课堂文稿';
+  var text = isBook ? NOTICE_BOOK : NOTICE_LECTURE;
+  return '<span class="obadge">' + esc(tag) + '</span><span>' + esc(text) + '</span>';
+}
+function applyNotice(id, isBook) {
+  var el = document.getElementById(id);
+  el.className = 'origin-notice ' + (isBook ? 'book' : 'lecture');
+  el.innerHTML = noticeHTML(isBook, false);
+}
+
+var current = null;
+var checked = {};
+var matchLevel = '—';
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+function show(id) {
+  var panels = document.querySelectorAll('.panel');
+  for (var i=0;i<panels.length;i++) panels[i].classList.remove('show');
+  document.getElementById(id).classList.add('show');
+  var idx = ['step1','step2','step3','step4'].indexOf(id);
+  var dots = document.querySelectorAll('.step-dot');
+  for (var j=0;j<dots.length;j++) dots[j].classList.toggle('on', j<=idx);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderConditions() {
+  var box = document.getElementById('conditionList');
+  var q = (document.getElementById('search').value || '').trim().toLowerCase();
+  box.innerHTML = '';
+  var cats = D.categories || [];
+  var shown = 0;
+  cats.forEach(function(cat) {
+    var items = D.conditions.filter(function(c){
+      if (c.category !== cat.id) return false;
+      if (!q) return true;
+      var hay = (c.name + ' ' + (c.oneLine||'') + ' ' + (c.symptoms||[]).map(function(s){return s.text;}).join(' ')).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    if (!items.length) return;
+    shown += items.length;
+    var title = document.createElement('div');
+    title.className = 'cat-title';
+    title.innerHTML = esc(cat.name) + '<span class="cat-desc">' + esc(cat.desc) + '</span>';
+    box.appendChild(title);
+    var cn = document.createElement('div');
+    var isBookCat = cat.origin === 'book';
+    cn.className = 'origin-notice compact ' + (isBookCat ? 'book' : 'lecture');
+    cn.innerHTML = noticeHTML(isBookCat, true);
+    box.appendChild(cn);
+    items.forEach(function(c) {
+      var origin = c.origin === 'book' ? 'book' : 'lecture';
+      var originText = origin === 'book' ? '原书' : '文稿';
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.setAttribute('onclick', 'pickCondition("'+c.id+'")');
+      card.innerHTML = '<h3>'+esc(c.name)+'<span class="origin-tag '+origin+'">'+originText+'</span></h3><p>'+esc(c.oneLine)+'</p>';
+      box.appendChild(card);
+    });
+  });
+  if (q && shown === 0) box.innerHTML = '<div class="note">没有找到相关病种，试试别的关键词，或清空搜索。</div>';
+}
+
+function pickCondition(id) {
+  var cond = null;
+  for (var i=0;i<D.conditions.length;i++) if (D.conditions[i].id === id) cond = D.conditions[i];
+  if (!cond) return;
+  current = cond; checked = {}; matchLevel = '—';
+  document.getElementById('condName').textContent = cond.name;
+  applyNotice('noticeSym', cond.origin === 'book');
+  document.getElementById('keyPoints').textContent = (cond.keyPoints||[]).join('  ');
+  var list = document.getElementById('symptomList');
+  list.innerHTML = '';
+  (cond.symptoms||[]).forEach(function(s) {
+    var div = document.createElement('div');
+    div.className = 'symptom';
+    var tag = s.primary ? '<span class="req">主症</span>' : '<span class="tag">参考</span>';
+    div.innerHTML = '<input type="checkbox" id="s-'+s.id+'"><label for="s-'+s.id+'">'+esc(s.text)+tag+'</label>';
+    var input = div.querySelector('input');
+    input.onchange = function() {
+      if (input.checked) { checked[s.id]=true; div.classList.add('checked'); }
+      else { delete checked[s.id]; div.classList.remove('checked'); }
+      updateMatch(cond);
+    };
+    list.appendChild(div);
+  });
+  updateMatch(cond);
+  show('step2');
+}
+
+function updateMatch(cond) {
+  var rule = cond.matchRule || { minTotal: 2, minPrimary: 1, tip: '' };
+  var total = 0, primaryHits = 0, primaryTotal = 0;
+  (cond.symptoms||[]).forEach(function(s) {
+    if (s.primary) primaryTotal++;
+    if (checked[s.id]) { total++; if (s.primary) primaryHits++; }
+  });
+  var ok = total >= (rule.minTotal||2) && primaryHits >= (rule.minPrimary||1);
+  document.getElementById('btnToRed').disabled = !ok;
+  var hint = document.getElementById('symHint');
+  if (!total) { hint.style.display = 'none'; matchLevel = '—'; return; }
+  hint.style.display = 'block';
+  var level = (primaryHits >= Math.ceil(primaryTotal * 0.6) && total >= 4) ? '高' : (ok ? '中' : '低');
+  matchLevel = ok ? level : '—';
+  var msg = '已勾选 ' + total + ' 项（主症 ' + primaryHits + ' 项）· 符合度：' + level + '。';
+  if (!ok) {
+    msg += ' 还差：' + (total < rule.minTotal ? (rule.minTotal - total) + ' 项表现' : '') +
+           (total < rule.minTotal && primaryHits < rule.minPrimary ? '，且' : '') +
+           (primaryHits < rule.minPrimary ? '至少 1 项主症' : '') + '。';
+  }
+  msg += ' ' + (rule.tip || '主症命中越多，参考性越强。');
+  hint.textContent = msg;
+}
+
+function toRedFlag() {
+  var box = document.getElementById('redFlagList');
+  box.innerHTML = '';
+  D.redFlags.forEach(function(r) {
+    var div = document.createElement('div');
+    div.className = 'red-item';
+    var tagClass = r.source === '文中明示' ? 'doc' : 'tool';
+    div.innerHTML = '<span class="src-tag '+tagClass+'">'+esc(r.source)+'</span>' +
+      '<span>'+esc(r.text)+'<span class="src-detail">'+esc(r.sourceDetail)+'</span></span>';
+    box.appendChild(div);
+  });
+  show('step3');
+}
+
+function formulaHTML(f) {
+  var isBook = f.composition && f.composition[0] && f.composition[0].classical !== undefined;
+  var head, rows;
+  if (isBook) {
+    head = '<tr><th>药材</th><th>原书剂量</th><th>换算克数</th></tr>';
+    rows = f.composition.map(function(c) {
+      return '<tr><td class="herb">'+esc(c.herb)+'</td><td>'+esc(c.classical)+'</td><td>'+esc(c.gram)+'</td></tr>';
+    }).join('');
+  } else {
+    head = '<tr><th>药材</th><th>成人</th><th>半大不小</th><th>小孩</th></tr>';
+    rows = f.composition.map(function(c) {
+      return '<tr><td class="herb">'+esc(c.herb)+'</td><td>'+esc(c.adult)+'</td><td>'+esc(c.teen)+'</td><td>'+esc(c.child)+'</td></tr>';
+    }).join('');
+  }
+  var mods = (f.modifications && f.modifications.length)
+    ? '<p style="margin-top:12px"><b>加减变化：</b></p><ul>' + f.modifications.map(function(m){ return '<li>'+esc(m.condition)+'：'+esc(m.add)+'</li>'; }).join('') + '</ul>'
+    : '';
+  var html = '<div class="formula-block">';
+  html += '<div class="formula-head"><h3>'+esc(f.name)+'</h3>' + (f.label ? '<span class="formula-label">'+esc(f.label)+'</span>' : '') + '</div>';
+  html += '<div class="section"><h4>方剂与组成剂量</h4>';
+  html += '<table><thead>'+head+'</thead><tbody>'+rows+'</tbody></table>';
+  html += '<div class="note">'+esc(f.dosageNote)+'</div></div>';
+  html += '<div class="section"><h4>用法与疗程</h4>';
+  html += '<p><b>煎服：</b>'+esc(f.preparation)+'</p><p><b>疗程：</b>'+esc(f.course)+'</p><ol>'+
+    (f.usage||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>'+mods+'</div>';
+  html += '<div class="section"><h4>注意事项</h4><ul>'+
+    (f.precautions||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
+  html += '<div class="section"><h4>方义</h4><p>'+esc(f.mechanism)+'</p>'+
+    '<p style="margin-top:10px"><b>抓药提示：</b>'+esc(f.pharmacyNotes)+'</p></div>';
+  html += '</div>';
+  return html;
+}
+
+function showResult() {
+  document.getElementById('resultName').textContent = current.name;
+  applyNotice('noticeResult', current.origin === 'book');
+  var badge = document.getElementById('matchBadge');
+  badge.textContent = '符合度 ' + matchLevel;
+  badge.className = 'badge' + (matchLevel === '低' ? ' weak' : '');
+  document.getElementById('resultOneLine').textContent = current.oneLine;
+  var s = current.source || {};
+  var srcParts = [];
+  if (s.lecture) srcParts.push('文稿：'+s.lecture);
+  if (s.book) {
+    var loc = s.book;
+    if (s.pdfPage !== undefined) loc += '（PDF第'+s.pdfPage+'页）';
+    srcParts.push('原书：'+loc);
+  }
+  if (s.classical && !s.book) srcParts.push('原书：'+s.classical);
+  document.getElementById('src').textContent = '出处 · '+srcParts.join(' ｜ ');
+  var isBook = current.origin === 'book';
+  document.getElementById('pedNote').textContent = isBook
+    ? ('原书剂量口径：' + (B.meta && B.meta.conversion || '') + ' ' + (B.meta && B.meta.conversionWarning || ''))
+    : ('儿童剂量口径：' + (D.meta.pediatricRule || ''));
+  var area = document.getElementById('formulaArea');
+  area.innerHTML = '';
+  (current.formulas || []).forEach(function(f) { area.innerHTML += formulaHTML(f); });
+  document.getElementById('specRed').textContent = current.redFlagsSpecific || '';
+  show('step4');
+}
+
+renderConditions();
+</script>
+</body>
+</html>
