@@ -688,3 +688,30 @@ mark.acu {
     box-shadow: inset 0 -2px 0 var(--gold);
   }
 }
+
+/* --------------------------------------------------------------------------
+   15 · 页脚浏览量计数（由 visit.js 注入，服务不可用时整条隐藏）
+   -------------------------------------------------------------------------- */
+.visit {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: .4px;
+  line-height: 1.9;
+  color: var(--ink-faint);
+}
+.visit-item { display: none; }   /* 计数脚本成功后会置为 inline */
+.visit b {
+  padding: 0 2px;
+  color: var(--brand);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.visit-dot {
+  display: inline-block;
+  width: 4px;  height: 4px;
+  margin: 0 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: middle;
+  opacity: .8;
+}
