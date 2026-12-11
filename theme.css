@@ -715,3 +715,100 @@ mark.acu {
   vertical-align: middle;
   opacity: .8;
 }
+
+/* --------------------------------------------------------------------------
+   16 · 可点击穴位高亮 + 穴位位置图弹窗（60 种疾病全文页）
+   -------------------------------------------------------------------------- */
+mark.acu.acu-hasimg {
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 var(--gold), inset 0 0 0 1px rgba(195,154,86,.55);
+  transition: background .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease);
+}
+mark.acu.acu-hasimg::after {
+  content: '';
+  display: inline-block;
+  width: 3px;  height: 3px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  vertical-align: 2px;
+  opacity: .85;
+}
+mark.acu.acu-hasimg:hover,
+mark.acu.acu-hasimg:focus-visible {
+  background: linear-gradient(180deg, rgba(195,154,86,.34), rgba(195,154,86,.55));
+  box-shadow: inset 0 -2px 0 var(--gold), 0 0 0 2px var(--gold), 0 4px 12px rgba(60,45,20,.18);
+  outline: none;
+  transform: translateY(-1px);
+}
+.acu-modal {
+  position: fixed;  inset: 0;  z-index: 999;
+  display: grid;  place-items: center;  padding: 20px;
+}
+.acu-modal[hidden] { display: none; }
+.acu-mask {
+  position: absolute;  inset: 0;
+  background: rgba(20,16,10,.62);
+  backdrop-filter: blur(6px);  -webkit-backdrop-filter: blur(6px);
+  animation: acuFade .22s ease both;
+}
+.acu-card {
+  position: relative;  z-index: 1;
+  width: min(560px, 100%);  max-height: 90vh;
+  display: flex;  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-3);
+  overflow: hidden;
+  animation: acuPop .3s cubic-bezier(.22,1,.36,1) both;
+}
+.acu-card-head {
+  display: flex;  align-items: flex-start;  justify-content: space-between;  gap: 12px;
+  padding: 18px 22px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.acu-kicker { font-size: 11px; letter-spacing: 2px; color: var(--ink-soft); }
+.acu-card-head h3 {
+  font-family: var(--serif);  font-size: 22px;  font-weight: 600;
+  letter-spacing: 2px;  margin: 4px 0 0;  color: var(--brand);
+}
+.acu-close {
+  flex: none;  width: 32px;  height: 32px;  border-radius: 50%;
+  border: 1px solid var(--line);  background: var(--surface-2);
+  color: var(--ink-soft);  font-size: 20px;  line-height: 1;  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.acu-close:hover, .acu-close:focus-visible {
+  color: var(--seal);  border-color: var(--seal);  outline: none;
+}
+.acu-card-body {
+  flex: 1;  min-height: 0;  overflow: auto;
+  display: grid;  place-items: center;
+  padding: 14px 18px;  background: var(--surface-2);
+}
+.acu-card-body img {
+  max-width: 100%;  max-height: 66vh;
+  object-fit: contain;  border-radius: 10px;  box-shadow: var(--shadow-1);
+}
+.acu-card-foot {
+  display: flex;  flex-wrap: wrap;  gap: 8px;  justify-content: space-between;
+  padding: 12px 22px 16px;  font-size: 12px;  color: var(--ink-soft);
+}
+.acu-hint { color: var(--ink-soft); opacity: .8; }
+@keyframes acuFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes acuPop {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-color-scheme: dark) {
+  .acu-mask { background: rgba(0,0,0,.72); }
+  mark.acu.acu-hasimg:hover,
+  mark.acu.acu-hasimg:focus-visible {
+    background: linear-gradient(180deg, rgba(217,184,120,.30), rgba(217,184,120,.50));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acu-mask, .acu-card { animation: none; }
+  mark.acu.acu-hasimg { transition: none; }
+}
