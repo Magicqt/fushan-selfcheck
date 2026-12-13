@@ -190,18 +190,20 @@
 <script src="data_book.js"></script>
 <script src="data_book2.js"></script>
 <script src="data_book_gyn1.js"></script>
+<script src="data_book_kouchuang.js"></script>
 <script>
 var L = window.FUSHAN_DATA || {};
 var B = window.FUSHAN_BOOK_DATA || {};
 var G1 = window.FUSHAN_BOOK_GYN1 || {};
+var KC = window.FUSHAN_BOOK_KOUCHUANG || {};
 // 合并所有数据源
 var D = {
   meta: L.meta || {},
   redFlags: L.redFlags || [],
-  categories: (L.categories || []).concat(B.categories || [], G1.categories || []),
-  conditions: (L.conditions || []).concat(B.conditions || [], G1.conditions || [])
+  categories: (L.categories || []).concat(B.categories || [], G1.categories || [], KC.categories || []),
+  conditions: (L.conditions || []).concat(B.conditions || [], G1.conditions || [], KC.conditions || [])
 };
-document.getElementById('ver').textContent = (L.meta && L.meta.version || '') + ' + ' + (B.meta && B.meta.version || '') + ' + ' + (G1.meta && G1.meta.version || '');
+document.getElementById('ver').textContent = (L.meta && L.meta.version || '') + ' + ' + (B.meta && B.meta.version || '') + ' + ' + (G1.meta && G1.meta.version || '') + ' + ' + (KC.meta && KC.meta.version || '');
 
 // 来源提示：两类内容严格区分，避免混淆课堂讲解与原书补充
 var NOTICE_BOOK = '原书整理，适合自我学习。';
