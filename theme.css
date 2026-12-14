@@ -847,3 +847,71 @@ mark.acu.acu-hasimg:focus-visible {
   .acu-mask, .acu-card { animation: none; }
   mark.acu.acu-hasimg { transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   16 · 症状查询排行（首页）
+   -------------------------------------------------------------------------- */
+.rank {
+  margin: 0 0 26px;
+  padding: 18px 22px 14px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--r-md);
+  background: linear-gradient(145deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-1);
+  animation: riseIn .6s .12s var(--ease) backwards;
+}
+.rank[hidden] { display: none !important; }
+.rank-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 12px; margin-bottom: 14px;
+}
+.rank-kicker { display: block; font-size: 11px; letter-spacing: 2px; color: var(--ink-faint); }
+.rank-head h3 {
+  font-family: var(--serif); font-size: 18px; font-weight: 700;
+  margin: 2px 0 0; letter-spacing: 1px; color: var(--ink);
+}
+.rank-total { font-size: 12px; color: var(--accent); white-space: nowrap; padding-bottom: 2px; }
+.rank-list { display: flex; flex-direction: column; gap: 6px; }
+.rank-row {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 8px 10px;
+  border: 1px solid transparent; border-radius: 10px;
+  background: var(--brand-tint); color: var(--ink);
+  font-family: inherit; font-size: 13px; text-align: left;
+  cursor: pointer;
+  transition: border-color .2s var(--ease), transform .15s var(--ease);
+}
+.rank-row:hover, .rank-row:focus-visible { border-color: var(--accent); transform: translateX(2px); }
+.rank-no {
+  flex: 0 0 22px; height: 22px; line-height: 22px; text-align: center;
+  border-radius: 6px; font-size: 11px; font-weight: 700;
+  background: var(--line); color: var(--ink-soft);
+}
+.rank-no.n1 { background: linear-gradient(145deg, #e7c583, #c39a56); color: #3a2a12; }
+.rank-no.n2 { background: linear-gradient(145deg, #dcd6cd, #b9b1a3); color: #3d372e; }
+.rank-no.n3 { background: linear-gradient(145deg, #d9ae8e, #b98763); color: #3a2517; }
+.rank-name {
+  flex: 0 0 136px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rank-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.rank-bar i {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+.rank-num { flex: 0 0 auto; font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.rank-empty { padding: 14px 4px; font-size: 13px; color: var(--ink-soft); text-align: center; }
+.rank-foot { margin-top: 10px; font-size: 11px; color: var(--ink-faint); }
+@media (max-width: 520px) {
+  .rank { padding: 15px 14px 12px; }
+  .rank-name { flex-basis: 96px; }
+  .rank-row { gap: 8px; padding: 8px; }
+}
+@media (prefers-color-scheme: dark) {
+  .rank-no.n1, .rank-no.n2, .rank-no.n3 { color: #2a2117; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rank { animation: none; }
+  .rank-row { transition: none; }
+}

@@ -134,6 +134,15 @@
     <div class="step-dot on"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
   </div>
 
+  <section class="rank" id="rankBox" hidden>
+    <div class="rank-head">
+      <div><span class="rank-kicker">全站热度</span><h3>症状查询排行</h3></div>
+      <span class="rank-total" id="rankTotal"></span>
+    </div>
+    <div class="rank-list" id="rankList"></div>
+    <div class="rank-foot" id="rankFoot"></div>
+  </section>
+
   <div class="panel show" id="step1">
     <h2>你现在主要哪里不舒服？</h2>
     <p class="lead">先选一个最接近的方向，再逐条核对症状。不必全部符合，勾到几项就能继续。</p>
@@ -289,6 +298,7 @@ function pickCondition(id) {
   var cond = null;
   for (var i=0;i<D.conditions.length;i++) if (D.conditions[i].id === id) cond = D.conditions[i];
   if (!cond) return;
+  if (window.__rankHit) window.__rankHit(id);
   current = cond; checked = {}; matchLevel = '—';
   document.getElementById('condName').textContent = cond.name;
   applyNotice('noticeSym', cond.origin === 'book');
@@ -414,5 +424,6 @@ function showResult() {
 renderConditions();
 </script>
 <script src="visit.js" defer></script>
+<script src="rank.js" defer></script>
 </body>
 </html>
