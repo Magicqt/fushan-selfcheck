@@ -24,6 +24,7 @@
 
   /* 朱砂 / 竹青 */
   --seal: #a3281c;  --seal-soft: #fbe9e5;  --seal-2: #c0452f;  --seal-deep: #791b12;
+  --warn: #c62828;  --warn-soft: rgba(198, 40, 40, .13);
   --ok: #2f6b45;    --ok-soft: #e4f0e7;    --ok-2: #438c59;    --ok-deep: #1e4a2f;
   --gold: #c39a56;
 
@@ -57,6 +58,7 @@
     --brand-tint: rgba(217, 184, 120, .11);
 
     --seal: #ef8a7d;  --seal-soft: #38201d;  --seal-2: #f4a99c;  --seal-deep: #a94c40;
+    --warn: #ff6b5b;  --warn-soft: rgba(255, 107, 91, .17);
     --ok: #8fd0a3;    --ok-soft: #1c3225;    --ok-2: #ade0bd;    --ok-deep: #43805a;
     --gold: #d9b878;
 
@@ -151,10 +153,43 @@ h1 { font-size: 34px; letter-spacing: 4px; line-height: 1.35; }
 /* 去掉菱形分隔线：各页位置不一致，容易变成孤立杂点；改由留白分组 */
 .rule { display: none; }
 
+/* 使用前请读 / 说明：全站 15 页共用，统一放大提亮 */
 .disclaimer {
   border-radius: var(--r-md);
   box-shadow: var(--shadow-1);
   animation: headIn .75s .10s var(--ease) backwards;
+  padding: 18px 22px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--ink);
+  border-left: 4px solid var(--accent);
+}
+/* 加粗处即重点：朱砂色 + 放大，深浅色下都醒目 */
+.disclaimer b {
+  color: var(--seal);
+  font-weight: 700;
+  font-size: 1.08em;
+  letter-spacing: .3px;
+}
+/* 引导标签（使用前请读：/ 说明：）用赭金，衬线体 */
+.disclaimer b.dis-lead {
+  color: var(--brand);
+  font-family: var(--serif);
+  font-size: 1.14em;
+  letter-spacing: 1.2px;
+}
+/* 最核心的一句，再大一点并压一道底线 */
+/* 核心一句：明确的正红 + 淡红底，深浅色下都一眼可见 */
+.disclaimer b.dis-key {
+  color: var(--warn);
+  font-size: 1.18em;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--warn-soft);
+}
+@media (max-width: 520px) {
+  .disclaimer { font-size: 14px; padding: 15px 17px; }
 }
 
 /* --------------------------------------------------------------------------
