@@ -40,9 +40,6 @@
   .navbtn.ghost:hover { border-color: var(--accent); }
   .disclaimer { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; font-size: 13px; color: var(--ink-soft); margin-bottom: 28px; }
   .disclaimer b { color: var(--ink); }
-  .steps { display: flex; gap: 6px; margin: 0 0 28px; }
-  .step-dot { flex: 1; height: 4px; border-radius: 2px; background: var(--line); transition: background .25s; }
-  .step-dot.on { background: var(--accent); }
   .panel { display: none; animation: fade .3s ease; }
   .panel.show { display: block; }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -130,8 +127,26 @@
     <b class="dis-lead">使用前请读：</b>本工具依据《傅山医学全集》原书与贾鑫亮老师讲解整理，仅供辅助自查与就医参考，<b class="dis-key">不能替代医生诊断，也不构成处方</b>。<b>急症、剧痛、出血、高热、孕产及儿童请直接就医</b>。标注"文稿"者剂量按老师讲解口径，标注"原书"者为古制剂量换算，<b>两套体系请勿混用</b>。
   </div>
 
-  <div class="steps">
-    <div class="step-dot on"></div><div class="step-dot"></div><div class="step-dot"></div><div class="step-dot"></div>
+  <div class="flow">
+    <div class="flow-head">
+      <span class="flow-kicker">自查流程</span>
+      <span class="flow-rule"></span>
+      <span class="flow-count" id="flowCount">第 1 / 4 步</span>
+    </div>
+    <div class="steps" id="steps">
+      <button class="step on reached" type="button" onclick="goStep(1)" title="选择病种">
+        <span class="step-badge">1</span><span class="step-label">选择病种</span><span class="step-track"><i></i></span>
+      </button>
+      <button class="step" type="button" onclick="goStep(2)" title="核对症状">
+        <span class="step-badge">2</span><span class="step-label">核对症状</span><span class="step-track"><i></i></span>
+      </button>
+      <button class="step" type="button" onclick="goStep(3)" title="安全筛查">
+        <span class="step-badge">3</span><span class="step-label">安全筛查</span><span class="step-track"><i></i></span>
+      </button>
+      <button class="step" type="button" onclick="goStep(4)" title="方剂结果">
+        <span class="step-badge">4</span><span class="step-label">方剂结果</span><span class="step-track"><i></i></span>
+      </button>
+    </div>
   </div>
 
   <section class="rank" id="rankBox" hidden>
@@ -234,13 +249,25 @@ var matchLevel = '—';
 
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
+var curStep = 0;
+function goStep(n) { if (n - 1 <= curStep) show('step' + n); }
 function show(id) {
   var panels = document.querySelectorAll('.panel');
   for (var i=0;i<panels.length;i++) panels[i].classList.remove('show');
   document.getElementById(id).classList.add('show');
   var idx = ['step1','step2','step3','step4'].indexOf(id);
-  var dots = document.querySelectorAll('.step-dot');
-  for (var j=0;j<dots.length;j++) dots[j].classList.toggle('on', j<=idx);
+  if (idx < 0) idx = 0;
+  curStep = idx;
+  var steps = document.querySelectorAll('.step');
+  for (var j=0;j<steps.length;j++) {
+    steps[j].classList.toggle('on', j === idx);
+    steps[j].classList.toggle('done', j < idx);
+    steps[j].classList.toggle('reached', j <= idx);
+    steps[j].querySelector('.step-badge').textContent = j < idx ? '✓' : String(j + 1);
+    steps[j].setAttribute('aria-current', j === idx ? 'step' : 'false');
+  }
+  var fc = document.getElementById('flowCount');
+  if (fc) fc.textContent = '第 ' + (idx + 1) + ' / 4 步';
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
