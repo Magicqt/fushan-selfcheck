@@ -58,6 +58,7 @@
   .origin-tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
   .origin-tag.book { background: var(--seal-soft); color: var(--seal); }
   .origin-tag.lecture { background: var(--ok-soft); color: var(--ok); }
+  .dos-src { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 20px; font-size: 10px; font-weight: 600; letter-spacing: .5px; background: var(--seal-soft); color: var(--seal); vertical-align: 1px; }
   .origin-notice { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.5; padding: 14px 18px; border-radius: 12px; margin: 0 0 20px; border: 1px solid var(--line); border-left-width: 5px; box-shadow: var(--shadow); }
   .origin-notice.book { background: var(--seal-soft); border-color: var(--seal); color: var(--seal); }
   .origin-notice.lecture { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
@@ -398,7 +399,8 @@ function formulaHTML(f) {
   } else {
     head = '<tr><th>药材</th><th>成人</th><th>半大不小</th><th>小孩</th></tr>';
     rows = f.composition.map(function(c) {
-      return '<tr><td class="herb">'+esc(c.herb)+'</td><td>'+esc(c.adult)+'</td><td>'+esc(c.teen)+'</td><td>'+esc(c.child)+'</td></tr>';
+      var mark = c.origin === 'book' ? '<span class="dos-src" title="据《傅山医学全集》原书补齐">原书</span>' : '';
+      return '<tr><td class="herb">'+esc(c.herb)+'</td><td>'+esc(c.adult)+mark+'</td><td>'+esc(c.teen)+'</td><td>'+esc(c.child)+'</td></tr>';
     }).join('');
   }
   var mods = (f.modifications && f.modifications.length)
