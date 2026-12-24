@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古籍数字化 · 整理与工程服务</title>
+<style>
+  :root{
+    --ink:#1f2328; --sub:#5b6570; --line:#e3e7ec; --bg:#f6f8fa; --card:#fff;
+    --brand:#8a5a2b; --brand-soft:#f6ede1; --brand-line:#d9b98f;
+    --blue:#2b6cb0; --blue-soft:#eaf2fb; --blue-line:#a9c8e8;
+    --green:#2f7a55; --green-soft:#e9f5ee; --green-line:#a8d5bc;
+    --warn:#a33a2a; --warn-soft:#fdeeeb; --warn-line:#e7b6ad;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 64px}
+  header{padding:30px 28px 26px;background:var(--card);border:1px solid var(--line);
+    border-top:5px solid var(--brand);border-radius:12px}
+  h1{margin:0 0 6px;font-size:27px;letter-spacing:.5px}
+  .subtitle{display:inline-block;margin:8px 0 14px;padding:7px 14px;font-size:14.5px;
+    font-weight:700;color:var(--brand);background:var(--brand-soft);
+    border:1px solid var(--brand-line);border-left:4px solid var(--brand);border-radius:5px}
+  .lead{color:var(--sub);font-size:15px;margin:6px 0 0}
+  .links{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+  .links a{font-size:14px;text-decoration:none;color:var(--blue);
+    border:1px solid var(--blue-line);background:var(--blue-soft);
+    padding:6px 13px;border-radius:20px}
+  .links a:hover{background:#dceaf8}
+  section{margin-top:26px}
+  .cat-title{font-size:18px;font-weight:800;margin:0 0 14px;padding:9px 15px;
+    border:1px solid var(--brand-line);border-left:5px solid var(--brand);
+    background:var(--brand-soft);border-radius:6px;color:var(--brand)}
+  .cat-title.blue{border-color:var(--blue-line);border-left-color:var(--blue);
+    background:var(--blue-soft);color:var(--blue)}
+  .cat-title.green{border-color:var(--green-line);border-left-color:var(--green);
+    background:var(--green-soft);color:var(--green)}
+  .cat-title.warn{border-color:var(--warn-line);border-left-color:var(--warn);
+    background:var(--warn-soft);color:var(--warn)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .card h3{margin:0 0 8px;font-size:15.5px}
+  .card p{margin:0;font-size:14px;color:var(--sub)}
+  .num{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;
+    background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-line);
+    border-radius:50%;font-size:13px;font-weight:700;margin-right:8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:14px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f3f6;font-size:13.5px;color:var(--sub);font-weight:700;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .price{font-weight:800;color:var(--brand);white-space:nowrap}
+  .tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:12px;
+    background:var(--green-soft);color:var(--green);border:1px solid var(--green-line);margin-bottom:10px}
+  ul{margin:0;padding-left:20px;font-size:14.5px}
+  li{margin:7px 0}
+  .notice{background:var(--warn-soft);border:1px solid var(--warn-line);
+    border-left:5px solid var(--warn);border-radius:8px;padding:16px 20px;font-size:14.5px}
+  .notice strong{color:var(--warn)}
+  .contact{background:var(--card);border:1px dashed var(--brand-line);border-radius:10px;
+    padding:18px 20px;font-size:14.5px}
+  .todo{color:var(--warn);font-weight:700}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--sub);text-align:center}
+  @media(max-width:560px){h1{font-size:22px}.wrap{padding:18px 14px 44px}
+    th,td{padding:9px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>古籍数字化 · 整理与工程服务</h1>
+  <span class="subtitle">只卖整理与工程的劳动，不卖任何人的内容</span>
+  <p class="lead">一个人把一本 1610 页的扫描古籍，做成了可查询的网页。下面是这套做法，以及它可以怎样帮你把手上的资料变成能检索、能用的东西。</p>
+  <div class="links">
+    <a href="./">打开线上工具（永久免费）</a>
+    <a href="https://github.com/Magicqt/fushan-selfcheck">公开仓库与部署记录</a>
+  </div>
+</header>
+
+<section>
+  <h2 class="cat-title blue">一、已经做成、可以公开验证的东西</h2>
+  <div class="grid">
+    <div class="card"><h3>可查询的静态网页</h3><p>85 个条目、16 个分类，按症状核对 → 安全提示 → 结果卡；每条带来源标签与剂量双栏。</p></div>
+    <div class="card"><h3>全书 OCR 工程</h3><p>1610 页纯扫描件（无文本层）逐页渲染与识别，输出 14 个分部文件，保留书内页与 PDF 页的对应关系。</p></div>
+    <div class="card"><h3>校对与建模方法</h3><p>同音字校正表、古今剂量分栏口径、四层数据结构、主症匹配规则、提示式安全筛查。</p></div>
+    <div class="card"><h3>零成本上线</h3><p>静态页 + 公开仓库 + 自动部署，不需要服务器与运维。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="cat-title">二、能为你做什么</h2>
+  <div class="grid">
+    <div class="card"><h3><span class="num">1</span>OCR 与校对</h3><p>扫描 PDF / 图片转可检索文本，异体字、竖排、串行逐条校正，交付干净的分部文本。</p></div>
+    <div class="card"><h3><span class="num">2</span>结构化建模</h3><p>把零散条文整理成分类、条目、字段一致的数据文件，定义匹配规则与来源标记。</p></div>
+    <div class="card"><h3><span class="num">3</span>静态查询页</h3><p>按你的资料定制检索/核对页面，含来源标签、说明分栏、提示层，双击即可用。</p></div>
+    <div class="card"><h3><span class="num">4</span>部署与咨询</h3><p>公开仓库与自动上线配置；或一次性讲清工具链、数据结构、知识库搭建流程。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="cat-title green">三、服务套餐</h2>
+  <span class="tag">交付物 = 我的劳动；材料由你提供并保证有合法使用权</span>
+  <table>
+    <thead><tr><th>套餐</th><th>内容</th><th>周期</th><th>报价</th></tr></thead>
+    <tbody>
+      <tr><td><b>A 轻单</b></td><td>OCR 校对 30–50 页／现成静态页改造／数据条目整理</td><td>1–2 天</td><td class="price">199–299</td></tr>
+      <tr><td><b>B 标准单</b></td><td>扫描 PDF → 可检索结构化数据 + 静态查询页</td><td>3–5 天</td><td class="price">599–899</td></tr>
+      <tr><td><b>C 整套</b></td><td>完整"自查/检索工具"复刻（数据建模、页面、部署）</td><td>7–10 天</td><td class="price">1200–1800</td></tr>
+      <tr><td><b>D 咨询</b></td><td>古籍数字化流程／OCR 工具链／个人知识库搭建，60–90 分钟</td><td>1 次</td><td class="price">199–300</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2 class="cat-title warn">四、边界与声明（先说清楚，再谈合作）</h2>
+  <div class="notice">
+    <ul>
+      <li><strong>不卖内容</strong>：不出售、不打包、不提供付费查阅任何受著作权保护的课堂文稿、笔记或当代整理本；只提供整理与工程服务。</li>
+      <li><strong>材料责任</strong>：客户保证所提供材料有合法使用权；涉及他人受版权保护材料并需对外发布的，一律拒单，只做客户自有或公有领域材料。</li>
+      <li><strong>工具永久免费</strong>：线上自查工具不设付费墙，标注来源，定位为辅助自查与就医参考，不作诊疗依据。</li>
+      <li><strong>不碰医疗广告</strong>：不接医疗、药品、器械、保健食品、中医理疗类商单；内容不谈疗效、不作功效断言、不写治愈叙事。</li>
+      <li><strong>本页性质</strong>：本页是独立的能力与报价说明，不含养生知识或疾病治疗功能介绍，与科普内容不同页。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2 class="cat-title blue">五、怎么联系</h2>
+  <div class="contact">
+    <p><span class="todo">［待填：在此填你的联系方式／主页简介指向本页］</span></p>
+    <p>建议做法：三个号的主页简介放本页链接；笔记与视频正文不放联系方式与收费信息。咨询时请说明：资料类型、大致页数、想要"校对 / 结构化 / 查询页 / 整套"哪一种，我按套餐回具体报价与周期。</p>
+  </div>
+</section>
+
+<footer>古籍数字化 · 整理与工程服务　|　工具永久免费，标注来源，仅供自查学习与研究参考</footer>
+</div>
+</body>
+</html>
