@@ -208,7 +208,7 @@
     <div class="btn-row"><button class="ghost" onclick="show('step1')">重新自查</button></div>
   </div>
 
-  <div class="foot">数据版本 <span id="ver"></span> · 文稿剂量按老师讲解口径，原书剂量按古制换算<br>仅供学习研究与辅助自查，不构成医疗建议</div>
+  <div class="foot">数据版本 <span id="ver"></span> · 文稿剂量按老师讲解口径，原书剂量按古制换算<br>仅供学习研究与辅助自查，不构成医疗建议 · 工具永久免费、不设付费墙、不接商业合作</div>
 </div>
 
 <script src="data.js"></script>
@@ -232,7 +232,7 @@ document.getElementById('ver').textContent = (L.meta && L.meta.version || '') + 
 
 // 来源提示：两类内容严格区分，避免混淆课堂讲解与原书补充
 var NOTICE_BOOK = '原书整理，适合自我学习。';
-var NOTICE_LECTURE = '课堂文稿整理，药方经过大部分群友验证真实有效。';
+var NOTICE_LECTURE = '课堂文稿整理，与原书整理分栏对照，仅供学习参考。';
 function noticeHTML(isBook, compact) {
   var tag = isBook ? '原书整理' : '课堂文稿';
   var text = isBook ? NOTICE_BOOK : NOTICE_LECTURE;
